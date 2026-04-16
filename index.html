@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitcoin — Análise Mensal (RSI + Fibonacci)</title>
+  <meta name="description" content="Análise gráfica do Bitcoin no timeframe mensal usando RSI e Fibonacci Retracement. Descubra se o BTC está em sobrecompra ou sobrevenda." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%E2%82%BF%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>
+        <span class="logo">₿</span>
+        Bitcoin — Análise Mensal
+      </h1>
+      <p class="subtitle">RSI (14) + Fibonacci Retracement · Timeframe 1M · Dados Binance</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Card principal -->
+    <section class="verdict-card" id="verdict-card" aria-live="polite">
+      <div class="verdict-header">
+        <span class="verdict-label">Situação atual do Bitcoin</span>
+        <span class="verdict-timestamp" id="verdict-timestamp">carregando…</span>
+      </div>
+
+      <div class="verdict-main">
+        <div class="verdict-tag" id="verdict-tag">
+          <span class="dot"></span>
+          <span id="verdict-text">Carregando…</span>
+        </div>
+        <p class="verdict-description" id="verdict-description">
+          Buscando dados de mercado e calculando indicadores…
+        </p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-label">Preço atual</span>
+          <span class="metric-value" id="price-value">—</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Variação mensal</span>
+          <span class="metric-value" id="change-value">—</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">RSI (14, 1M)</span>
+          <span class="metric-value" id="rsi-value">—</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Nível Fib mais próximo</span>
+          <span class="metric-value" id="fib-closest">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gráfico de preço -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Preço mensal (BTCUSDT) com Fibonacci Retracement</h2>
+        <p>Linhas horizontais representam os níveis de Fibonacci calculados entre o maior topo e o menor fundo dos últimos 24 meses.</p>
+      </div>
+      <div id="price-chart" class="chart"></div>
+    </section>
+
+    <!-- Gráfico de RSI -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>RSI (14) mensal</h2>
+        <p>Linhas de referência: 70 (sobrecompra) e 30 (sobrevenda).</p>
+      </div>
+      <div id="rsi-chart" class="chart chart-small"></div>
+    </section>
+
+    <!-- Tabela Fibonacci -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Níveis de Fibonacci</h2>
+        <p>Calculados a partir do maior high e do menor low dos últimos 24 candles mensais.</p>
+      </div>
+      <div class="table-wrapper">
+        <table class="fib-table" id="fib-table">
+          <thead>
+            <tr>
+              <th>Nível</th>
+              <th>Preço (USD)</th>
+              <th>Distância do preço atual</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Explicação -->
+    <section class="panel explain">
+      <h2>Como interpretar</h2>
+      <ul>
+        <li><strong>RSI &gt; 70</strong>: zona de <em>sobrecompra</em> — possível exaustão compradora.</li>
+        <li><strong>RSI &lt; 30</strong>: zona de <em>sobrevenda</em> — possível exaustão vendedora.</li>
+        <li><strong>50</strong>: linha central. Acima indica força compradora; abaixo, vendedora.</li>
+        <li><strong>Fibonacci</strong>: níveis de retração (38.2%, 50%, 61.8%) costumam atuar como suporte/resistência.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Disclaimer:</strong> conteúdo educacional. Nada aqui é recomendação financeira.</p>
+      <p class="source">Fonte dos dados: Binance Public API · Biblioteca de charts: TradingView Lightweight Charts</p>
+    </div>
+  </footer>
+
+  <!-- TradingView Lightweight Charts via CDN -->
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
