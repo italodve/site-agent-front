@@ -1,0 +1,315 @@
+:root {
+  --bg: #0b0f17;
+  --bg-elev: #121826;
+  --bg-elev-2: #1a2232;
+  --border: #233049;
+  --text: #e6ecf3;
+  --text-dim: #8b96a8;
+  --accent: #f7931a;
+  --accent-2: #ffb24d;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #eab308;
+  --gray: #6b7280;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Topbar */
+.topbar {
+  padding: 28px 0 16px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #0f1422 0%, var(--bg) 100%);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.3em;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* Main */
+main {
+  padding: 24px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Verdict card */
+.verdict-card {
+  background: linear-gradient(180deg, var(--bg-elev) 0%, var(--bg-elev-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.verdict-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.verdict-label {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.verdict-timestamp {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.verdict-main {
+  margin: 16px 0 20px;
+}
+
+.verdict-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: rgba(107, 114, 128, 0.15);
+  border: 1px solid var(--gray);
+  color: var(--text);
+}
+
+.verdict-tag .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gray);
+  box-shadow: 0 0 12px currentColor;
+}
+
+.verdict-tag.overbought {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: var(--red);
+  color: var(--red);
+}
+.verdict-tag.overbought .dot { background: var(--red); }
+
+.verdict-tag.oversold {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: var(--green);
+  color: var(--green);
+}
+.verdict-tag.oversold .dot { background: var(--green); }
+
+.verdict-tag.bullish {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.6);
+  color: #7fe0a5;
+}
+.verdict-tag.bullish .dot { background: #7fe0a5; }
+
+.verdict-tag.bearish {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #ff9090;
+}
+.verdict-tag.bearish .dot { background: #ff9090; }
+
+.verdict-tag.neutral {
+  background: rgba(234, 179, 8, 0.1);
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+.verdict-tag.neutral .dot { background: var(--yellow); }
+
+.verdict-description {
+  margin: 14px 0 0;
+  color: var(--text-dim);
+  font-size: 1rem;
+  max-width: 720px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.metric {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.metric-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-value.up { color: var(--green); }
+.metric-value.down { color: var(--red); }
+
+/* Panels (gráficos, tabela, etc.) */
+.panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  margin-bottom: 14px;
+}
+
+.panel-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.panel-header p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.chart {
+  width: 100%;
+  height: 420px;
+}
+
+.chart-small {
+  height: 220px;
+}
+
+/* Tabela Fibonacci */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.fib-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.fib-table th,
+.fib-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.fib-table th {
+  color: var(--text-dim);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.6px;
+}
+
+.fib-table tr.closest td {
+  background: rgba(247, 147, 26, 0.08);
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.fib-level-0 { color: var(--red); }
+.fib-level-1 { color: #f97316; }
+.fib-level-2 { color: var(--accent); }
+.fib-level-3 { color: var(--yellow); }
+.fib-level-4 { color: #84cc16; }
+.fib-level-5 { color: #22d3ee; }
+.fib-level-6 { color: var(--green); }
+
+/* Explain */
+.explain ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-dim);
+}
+.explain li { margin-bottom: 6px; }
+.explain strong { color: var(--text); }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 0 30px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.footer p { margin: 4px 0; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .verdict-card { padding: 18px; }
+  .panel { padding: 16px; }
+  .chart { height: 340px; }
+  .chart-small { height: 180px; }
+  .verdict-tag { font-size: 1.05rem; padding: 8px 14px; }
+}
+
+/* Error state */
+.error-state {
+  color: var(--red);
+  border: 1px solid var(--red);
+  background: rgba(239, 68, 68, 0.08);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 10px;
+}
